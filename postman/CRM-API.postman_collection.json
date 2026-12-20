@@ -1,0 +1,321 @@
+{
+  "info": {
+    "name": "CRM API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Companies",
+      "item": [
+        {
+          "name": "List companies",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/companies"
+          }
+        },
+        {
+          "name": "Create companies",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/companies"
+          }
+        },
+        {
+          "name": "Get companies by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/companies/1"
+          }
+        },
+        {
+          "name": "Update companies",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/companies/1"
+          }
+        },
+        {
+          "name": "Delete companies",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/companies/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contacts",
+      "item": [
+        {
+          "name": "List contacts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/contacts"
+          }
+        },
+        {
+          "name": "Create contacts",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/contacts"
+          }
+        },
+        {
+          "name": "Get contacts by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/contacts/1"
+          }
+        },
+        {
+          "name": "Update contacts",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/contacts/1"
+          }
+        },
+        {
+          "name": "Delete contacts",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/contacts/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Leads",
+      "item": [
+        {
+          "name": "List leads",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/leads"
+          }
+        },
+        {
+          "name": "Create leads",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/leads"
+          }
+        },
+        {
+          "name": "Get leads by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/leads/1"
+          }
+        },
+        {
+          "name": "Update leads",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/leads/1"
+          }
+        },
+        {
+          "name": "Delete leads",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/leads/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Activities",
+      "item": [
+        {
+          "name": "List activities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/activities"
+          }
+        },
+        {
+          "name": "Create activities",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/activities"
+          }
+        },
+        {
+          "name": "Get activities by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/activities/1"
+          }
+        },
+        {
+          "name": "Update activities",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/activities/1"
+          }
+        },
+        {
+          "name": "Delete activities",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/activities/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Opportunities",
+      "item": [
+        {
+          "name": "List opportunities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities"
+          }
+        },
+        {
+          "name": "Create opportunities",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/opportunities"
+          }
+        },
+        {
+          "name": "Get opportunities by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/opportunities/1"
+          }
+        },
+        {
+          "name": "Update opportunities",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": "{{baseUrl}}/opportunities/1"
+          }
+        },
+        {
+          "name": "Delete opportunities",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/opportunities/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/dashboard"
+      }
+    }
+  ]
+}
