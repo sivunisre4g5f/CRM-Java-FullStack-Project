@@ -1,0 +1,37 @@
+<div style="max-width: 400px; margin: 60px auto; padding: 24px; border: 1px solid #ddd; border-radius: 8px; font-family: sans-serif;">
+  <h2 style="margin-bottom: 16px;">CRM Sign In</h2>
+
+  <div *ngIf="errorMessage" style="color: #b91c1c; background: #fee2e2; padding: 10px; border-radius: 4px; margin-bottom: 12px;">
+    {{ errorMessage }}
+  </div>
+
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div style="margin-bottom: 14px;">
+      <label for="email" style="display: block; margin-bottom: 4px;">Email</label>
+      <input id="email" type="email" formControlName="email" placeholder="admin@crm.com"
+             style="width: 100%; padding: 8px; box-sizing: border-box;" />
+      <small *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['required']" style="color: #dc2626;">
+        Email is required.
+      </small>
+      <small *ngIf="loginForm.get('email')?.touched && loginForm.get('email')?.errors?.['email']" style="color: #dc2626;">
+        Enter a valid email address.
+      </small>
+    </div>
+
+    <div style="margin-bottom: 16px;">
+      <label for="password" style="display: block; margin-bottom: 4px;">Password</label>
+      <input id="password" type="password" formControlName="password" placeholder="Admin@123"
+             style="width: 100%; padding: 8px; box-sizing: border-box;" />
+      <small *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['required']" style="color: #dc2626;">
+        Password is required.
+      </small>
+      <small *ngIf="loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['minlength']" style="color: #dc2626;">
+        Password must be at least 6 characters.
+      </small>
+    </div>
+
+    <button type="submit" style="width: 100%; padding: 10px; background: #2563eb; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Login
+    </button>
+  </form>
+</div>

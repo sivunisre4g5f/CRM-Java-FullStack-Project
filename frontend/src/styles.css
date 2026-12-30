@@ -1,14 +1,135 @@
-:root{--navy:#14243a;--teal:#168a82;--bg:#f4f7fb}
-body{background:var(--bg);color:#243247;font-family:Inter,system-ui,Arial,sans-serif}
-.sidebar{background:var(--navy);min-height:100vh;color:white;width:235px}
-.sidebar a{display:block;color:#dce6f1;text-decoration:none;padding:11px 14px;border-radius:8px;margin:3px 0}
-.sidebar a:hover,.sidebar a.active{background:#263d59;color:white}
-.brand{font-weight:800;letter-spacing:.4px}
-.content{padding:28px}
-.card{border:0;border-radius:14px;box-shadow:0 4px 18px rgba(20,36,58,.06)}
-.form-control,.form-select{border-radius:9px;padding:.65rem}
-.btn-primary{background:var(--teal);border-color:var(--teal)}
-.btn-primary:hover{background:#116d67;border-color:#116d67}
-.table thead th{color:#607086;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
-.stat-number{font-size:2rem;font-weight:800;color:var(--navy)}
-@media(max-width:768px){.sidebar{width:100%;min-height:auto}.content{padding:16px}}
+/* ================= THEME VARIABLES (DARK NEON DEFAULT) ================= */
+:root {
+  --app-bg: #0d0b1e;
+  --sidebar-bg: #131126;
+  --sidebar-border: rgba(139, 92, 246, 0.25);
+  --sidebar-text: #cbd5e1;
+  --sidebar-active-bg: rgba(139, 92, 246, 0.22);
+  --sidebar-active-text: #38bdf8;
+  --card-bg: linear-gradient(145deg, #171430 0%, #110f24 100%);
+  --card-border: rgba(139, 92, 246, 0.25);
+  --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --inner-box-bg: rgba(255, 255, 255, 0.04);
+  --ring-inner-bg: #131126;
+  --ring-track: rgba(148, 163, 184, 0.22);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --input-bg: #1c183b;
+  --input-border: rgba(139, 92, 246, 0.35);
+  --banner-bg: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #db2777 100%);
+}
+
+/* ================= LIGHT MODE VARIABLES ================= */
+body.light-theme {
+  --app-bg: #f1f5f9;
+  --sidebar-bg: #ffffff;
+  --sidebar-border: #e2e8f0;
+  --sidebar-text: #334155;
+  --sidebar-active-bg: #eff6ff;
+  --sidebar-active-text: #1d4ed8;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --card-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  --inner-box-bg: #f8fafc;
+  --ring-inner-bg: #ffffff;
+  --ring-track: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --banner-bg: linear-gradient(135deg, #1e3a8a 0%, #2563eb 60%, #0284c7 100%);
+}
+
+/* ================= GLOBAL APPLICATION STYLES ================= */
+body, main {
+  background-color: var(--app-bg) !important;
+  color: var(--text-main) !important;
+  font-family: Inter, system-ui, Arial, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.sidebar {
+  background: var(--sidebar-bg) !important;
+  border-right: 1px solid var(--sidebar-border) !important;
+  color: var(--text-main) !important;
+  min-height: 100vh;
+  width: 235px;
+}
+
+.sidebar .brand {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: var(--sidebar-active-text) !important;
+}
+
+.sidebar a {
+  display: block;
+  color: var(--sidebar-text) !important;
+  text-decoration: none;
+  padding: 11px 14px;
+  border-radius: 8px;
+  margin: 3px 0;
+  font-weight: 500;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background: var(--sidebar-active-bg) !important;
+  color: var(--sidebar-active-text) !important;
+}
+
+.content .card,
+.summary-card,
+.neon-card {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  color: var(--text-main) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+.content h2, .content h5, .content h6,
+.content .text-dark, .content .fs-4,
+.neon-card .fs-2, .neon-card .fs-3, .neon-card strong {
+  color: var(--text-main) !important;
+}
+
+/* Keep light buttons readable in both Dark Neon Mode and Light Mode */
+.top-pill .btn-light,
+.content .btn-light {
+  color: #0f172a !important;
+}
+
+.content .text-secondary,
+.content .text-muted {
+  color: var(--text-muted) !important;
+}
+
+.content .form-control,
+.content .form-select,
+.content .input-group-text {
+  background-color: var(--input-bg) !important;
+  border-color: var(--input-border) !important;
+  color: var(--text-main) !important;
+  border-radius: 9px;
+}
+
+.content .table {
+  --bs-table-bg: transparent !important;
+  --bs-table-color: var(--text-main) !important;
+  --bs-table-hover-bg: rgba(99, 102, 241, 0.08) !important;
+  --bs-table-hover-color: var(--text-main) !important;
+  border-color: var(--card-border) !important;
+}
+
+.content .table thead th {
+  background-color: var(--inner-box-bg) !important;
+  color: var(--sidebar-active-text) !important;
+  border-bottom: 1px solid var(--card-border) !important;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 768px) {
+  .sidebar { width: 100%; min-height: auto; }
+}

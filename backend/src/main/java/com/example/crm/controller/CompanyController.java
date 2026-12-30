@@ -1,8 +1,8 @@
-
 package com.example.crm.controller;
 
 import com.example.crm.entity.Company;
 import com.example.crm.repository.CompanyRepository;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -32,13 +32,13 @@ public class CompanyController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public Company create(@RequestBody Company item) {
+    public Company create(@Valid @RequestBody Company item) {
         item.setId(null);
         return repository.save(item);
     }
 
     @PutMapping("/{id}")
-    public Company update(@PathVariable Long id, @RequestBody Company item) {
+    public Company update(@PathVariable Long id, @Valid @RequestBody Company item) {
         if (!repository.existsById(id)) {
             throw new ResponseStatusException(
                 HttpStatus.NOT_FOUND, "Company not found");
